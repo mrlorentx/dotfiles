@@ -14,7 +14,6 @@ eval "$(mise activate bash)"
 
 export CLIPSSH_HOST=mrlorentx@forge
 
-# gcloud SDK
-[ -f "$HOME/gcloud/google-cloud-sdk/path.bash.inc" ] && . "$HOME/gcloud/google-cloud-sdk/path.bash.inc"
-[ -f "$HOME/gcloud/google-cloud-sdk/completion.bash.inc" ] && . "$HOME/gcloud/google-cloud-sdk/completion.bash.inc"
-
+# gcloud completion (the CLI itself is a mise tool, already on PATH)
+gcloud_root=$(mise where gcloud 2>/dev/null) && [ -f "$gcloud_root/completion.bash.inc" ] && . "$gcloud_root/completion.bash.inc"
+unset gcloud_root
