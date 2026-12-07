@@ -28,6 +28,14 @@ end
 
 o.window("slack", { workspace = "name:slack" })
 
+-- The Fortnox receipts browser (~/Work/henriksson/fortnox-receipts) must never
+-- take focus or rearrange the current workspace while Playwright drives it.
+o.window("^fortnox-receipts$", {
+	workspace = "name:receipts silent",
+	no_initial_focus = true,
+	suppress_event = "activate activatefocus",
+})
+
 -- The bar widget (~/.config/omarchy/plugins/mrlorentx.workspaces) labels each
 -- named workspace with its key, read from this file.
 local paths = require("default.hypr.paths")
