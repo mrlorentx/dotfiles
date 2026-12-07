@@ -36,13 +36,20 @@
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only, 3 = fullscreen games/video).
 -- hl.config({ misc = { vrr = 2 } })
 
--- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796631645.
--- Home 32" 4K (matched by description, since the port name changes between docks/cables):
--- scale 1.2 matches the look of a 27" 4K.
-hl.monitor({
-	output = "desc:Lenovo Group Limited Y32p-30 U1HN8KK0",
-	mode = "3840x2160@144",
-	position = "auto",
-	scale = 1.4,
-})
+-- Per-machine monitors live in hypr/monitors/<profile>.lua. The profile is
+-- "laptop" when the DMI chassis type says so (8-10, 14, 31, 32) and "desktop"
+-- otherwise. A machine without a file for its profile just gets the defaults.
+local function profile()
+	local file = io.open("/sys/class/dmi/id/chassis_type")
+	local chassis = file and tonumber(file:read("l"))
+	if file then
+		file:close()
+	end
+	local laptop = { [8] = true, [9] = true, [10] = true, [14] = true, [31] = true, [32] = true }
+	return laptop[chassis] and "laptop" or "desktop"
+end
 
+local name = "hypr.monitors." .. profile()
+if package.searchpath(name, package.path) then
+	require(name)
+end
