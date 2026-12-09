@@ -1,0 +1,80 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // "shift shift": "file_finder::Toggle"
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      // "j k": "vim::NormalBefore"
+    },
+  },
+  {
+    "context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
+    "bindings": {
+      "space": null,
+      "space s f": "file_finder::Toggle",
+      "space s g": "pane::DeploySearch",
+      "space w": "pane::CloseActiveItem"
+    },
+    "unbind": {
+      "space f": "file_finder::Toggle"
+    }
+  },
+  // hypr-nav style directional focus between Zed panes from vim normal/visual mode
+  {
+    "context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp"
+    }
+  },
+  {
+    "context": "!Editor && !Terminal",
+    "bindings": {
+      "space s f": "file_finder::Toggle",
+      "space s g": "pane::DeploySearch"
+    },
+    "unbind": {
+      "space f": "file_finder::Toggle"
+    }
+  },
+  // Omarchy's SUPER+V sends ctrl-v to non-terminal windows (Zed included), but
+  // Zed's terminal forwards ctrl-v to the shell instead of pasting.
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-v": "terminal::Paste"
+    }
+  },
+  // Toggle the file tree (project panel) with "\" while in vim normal mode
+  {
+    "context": "Workspace && !(right_dock == ProjectPanel) > Editor && vim_mode == normal",
+    "bindings": {
+      "\\": "project_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "Workspace && right_dock == ProjectPanel > Editor && vim_mode == normal",
+    "bindings": {
+      "\\": "workspace::ToggleRightDock"
+    }
+  },
+  {
+    "context": "ProjectPanel",
+    "bindings": {
+      "\\": "workspace::ToggleRightDock"
+    }
+  }
+]

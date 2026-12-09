@@ -30,6 +30,7 @@ exclude = [
 "pacman:slack-desktop" = "latest"
 "pacman:tailscale" = "latest"
 "pacman:voxtype-bin" = "latest"
+"pacman:zed" = "latest"
 "pacman:zen-browser-bin" = "latest"
 # AUR, built with yay. Removing a line here does not uninstall the package.
 "aur:hyprmon-bin" = "latest"

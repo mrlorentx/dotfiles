@@ -1,0 +1,95 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "agent": {
+    "default_model": {
+      "provider": "openai-subscribed",
+      "model": "gpt-6.2-astra",
+      "enable_thinking": true,
+      "effort": "high"
+    },
+    "sandbox_permissions": {
+      "network_hosts": [
+        "api.morphllm.com",
+        "docs.stripe.com"
+      ]
+    },
+    "favorite_models": [
+      {
+        "provider": "openai-subscribed",
+        "model": "gpt-6.2-astra",
+        "enable_thinking": true,
+        "effort": "high"
+      }
+    ],
+    "model_parameters": [],
+    "tool_permissions": {
+      "tools": {
+        "fetch": {
+          "default": "allow"
+        },
+        "terminal": {
+          "default": "allow",
+          "always_allow": [
+            {
+              "pattern": "^command\\b"
+            },
+            {
+              "pattern": "^morph\\s+search(\\s|$)"
+            },
+            {
+              "pattern": "^morph\\s+token(\\s|$)"
+            },
+            {
+              "pattern": "^rg\\b"
+            },
+            {
+              "pattern": "^sed\\b"
+            },
+            {
+              "pattern": "^cat\\s+apps/selfstorage/internal/domain/subscriptions/payment_status\\.go(\\s|$)"
+            }
+          ]
+        },
+        "skill": {
+          "default": "allow"
+        }
+      }
+    }
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "agent_servers": {
+    "codex-acp": {
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "vim_mode": true,
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "Gruvbox Light",
+    "dark": "Gruvbox Dark",
+  },
+}
