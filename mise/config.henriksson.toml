@@ -1,0 +1,6 @@
+[bootstrap.repos]
+"~/Work/henriksson/selfstorage" = { url = "git@github.com:henrikssonstorage/selfstorage.git" }
+"~/Work/henriksson/platform" = { url = "git@github.com:henrikssonstorage/platform.git" }
+"~/Work/henriksson/henriksson-data" = { url = "git@github.com:henrikssonstorage/henriksson-data.git" }
+"~/Work/henriksson/meet-room" = { url = "git@github.com:henrikssonstorage/meet-room.git" }
+"~/Work/henriksson/site-stack" = { url = "git@github.com:henrikssonstorage/site-stack.git" }
