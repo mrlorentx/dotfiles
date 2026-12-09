@@ -10,7 +10,10 @@
 [user]
 	name = Joakim Lorentz
 	email = joakim@murmel.se
-	signingkey = 6F287A1054E89E30
+	# Each machine signs with its own SSH key; add it to GitHub as a signing key.
+	signingkey = ~/.ssh/id_ed25519.pub
+[gpg]
+	format = ssh
 [commit]
 	gpgsign = true
 [credential "https://github.com"]

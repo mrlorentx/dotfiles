@@ -1,8 +1,11 @@
 # If not running interactively, don't do anything (leave this at the top of this file)
 [[ $- != *i* ]] && return
 
+# Omarchy environment (OMARCHY_PATH + PATH)
+[[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
+
 # Omarchy defaults
-source ~/.local/share/omarchy/default/bash/rc
+source "$OMARCHY_PATH/default/bash/rc"
 
 # Personal config
 source ~/.config/zsh/secrets-sourcer.zsh
