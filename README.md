@@ -76,10 +76,12 @@ mise dot apply             # link new files added under home/
 
 - **Edit a dotfile:** edit it in place. It is a symlink into this repo, so
   the change shows up in `git status` here. Commit and push.
-- **Copied files:** `~/.config/omarchy/shell.json` and the
-  `~/.config/omarchy/plugins/mrlorentx.workspaces` plugin are real copies,
-  not symlinks. Omarchy rejects plugins containing symlinks, and it
-  replaces `shell.json` when it rewrites it. After editing them in the
+- **Copied files:** `~/.config/omarchy/shell.json`, the
+  `~/.config/omarchy/plugins/mrlorentx.workspaces` plugin and
+  `~/.config/zed/settings.json` are real copies, not symlinks. Omarchy
+  rejects plugins containing symlinks, and it replaces `shell.json` when it
+  rewrites it; `omazed` and Zed do the same to `settings.json`. Zed's
+  `keymap.json` is a plain symlink. After editing them in the
   repo, run `mise dot apply`. After changing them live (for example bar
   settings through Omarchy), run `mise dot add --changed` to bring the
   change into the repo.

@@ -58,23 +58,20 @@
       "ctrl-v": "terminal::Paste"
     }
   },
-  // Toggle the file tree (project panel) with "\" while in vim normal mode
+  // Toggle the file tree (project panel) with "\", from a file in vim normal
+  // mode or from the panel itself. project_panel::Toggle works whichever dock
+  // the panel is in, and closes it even when the editor has focus.
   {
-    "context": "Workspace && !(right_dock == ProjectPanel) > Editor && vim_mode == normal",
+    "context": "Editor && mode == full && vim_mode == normal && !VimWaiting && !menu",
     "bindings": {
-      "\\": "project_panel::ToggleFocus"
+      "\\": "project_panel::Toggle"
     }
   },
+  // not_editing keeps "\" typeable while renaming a file in the panel.
   {
-    "context": "Workspace && right_dock == ProjectPanel > Editor && vim_mode == normal",
+    "context": "ProjectPanel && not_editing",
     "bindings": {
-      "\\": "workspace::ToggleRightDock"
-    }
-  },
-  {
-    "context": "ProjectPanel",
-    "bindings": {
-      "\\": "workspace::ToggleRightDock"
+      "\\": "project_panel::Toggle"
     }
   }
 ]

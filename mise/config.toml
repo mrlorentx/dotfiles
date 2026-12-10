@@ -19,6 +19,9 @@ exclude = [
 "~/.config/omarchy/plugins/mrlorentx.workspaces" = { mode = "copy" }
 # Omarchy rewrites this file by replacing it, which would break a symlink.
 "~/.config/omarchy/shell.json" = { mode = "copy", permissions = "0600" }
+# `omazed setup` and Zed itself rewrite this file by replacing it, which would
+# break a symlink. keymap.json stays a symlink: nothing replaces it.
+"~/.config/zed/settings.json" = { mode = "copy", permissions = "0600" }
 
 [bootstrap.packages]
 # Official and Omarchy repos.
@@ -113,3 +116,9 @@ bitwarden = "latest"
 "pipx:httpie" = "latest"
 codex = "latest"
 claude = "latest"
+
+# --- Shell aliases ----------------------------------------------------------
+# Set by `mise activate` in every shell.
+[shell_alias]
+# Double-tap Escape hands captured shortcuts back to the local machine.
+gliff = "gliff --release-hotkey double-escape"
